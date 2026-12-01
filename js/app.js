@@ -53,18 +53,25 @@ function drawSolidBackground() {
   ctx.fillRect(0, 0, canvasWidth, canvasHeight);
 }
 
+let postcardLaunched = false;
+
 function render(timestamp) {
   const deltaSeconds = Math.min((timestamp - lastTimestamp) / 1000, 0.05);
   lastTimestamp = timestamp;
 
-  updatePony(deltaSeconds, timestamp);
-  addTailHistory();
-  updateSpawning(timestamp);
-  updateWishClouds(deltaSeconds);
+  if (postcardLaunched) {
+    updatePony(deltaSeconds, timestamp);
+    addTailHistory();
+    updateSpawning(timestamp);
+    updateWishClouds(deltaSeconds);
+  }
+
   drawRetroBackground(timestamp);
   ponyCtx.clearRect(0, 0, canvasWidth, canvasHeight);
-  drawRainbow(ponyCtx);
-  drawPony(ponyCtx);
+  if (postcardLaunched) {
+    drawRainbow(ponyCtx);
+    drawPony(ponyCtx);
+  }
   requestAnimationFrame(render);
 }
 
@@ -344,17 +351,29 @@ function updateSpawning(timestamp) {
 }
 
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) {
+  if (!document.hidden && postcardLaunched) {
     nextSpawnAt = performance.now() + CONFIG.spawnTimeoutMs;
   }
 });
 
-reducedMotionQuery.addEventListener("change", (event) => {
-  reducedMotion = event.matches;
+const launchOverlay = document.querySelector(".postcard-launch");
+const launchButton = document.querySelector("#launch-postcard");
+
+launchButton.addEventListener("click", () => {
+  launchOverlay.hidden = true;
+  title.hidden = false;
+  postcardLaunched = true;
+  ponyEntranceElapsedMs = 0;
+  ponyEntranceComplete = false;
+  spawnInitialized = false;
+  nextSpawnAt = performance.now() + CONFIG.spawnTimeoutMs;
+  music.muted = false;
+  music.volume = userMuted ? 0 : lastMusicVolume;
+  startMusic();
+  launchButton.blur();
 });
 
-window.addEventListener("resize", resizeCanvas);
-window.addEventListener("orientationchange", resizeCanvas);
+// The postcard and music begin only from the PUSH ME button.
 
 let PALETTE = {};
 let PONY_FRAMES = [];
@@ -410,6 +429,7 @@ loadSprites()
 const music = new Audio("./assets/sprites/happy_birthday_8bit_drive.mp3");
 music.loop = true;
 music.preload = "auto";
+music.muted = true;
 
 const musicMuteButton = document.querySelector("#music-mute");
 const musicVolumeInput = document.querySelector("#music-volume");
@@ -422,46 +442,55 @@ music.volume = defaultMusicLoudness;
 musicVolumeInput.value = String(Math.round(defaultMusicLoudness * 100));
 
 let musicMuted = false;
+let userMuted = false;
 let lastMusicVolume = defaultMusicLoudness;
+let gestureUnlocked = false;
 
 async function startMusic() {
   try {
     await music.play();
   } catch (_error) {
-    // Browsers may require a user gesture; no visible fallback control is required.
+    // Browsers may block playback until a supported user gesture.
   }
 }
 
-musicMuteButton.addEventListener("click", () => {
-  musicMuted = !musicMuted;
+function unlockMusicAfterGesture() {
+  gestureUnlocked = true;
+  if (!userMuted) {
+    music.muted = false;
+    music.volume = lastMusicVolume;
+  }
+  startMusic();
+}
 
-  if (musicMuted) {
+musicMuteButton.addEventListener("click", () => {
+  unlockMusicAfterGesture();
+  userMuted = !userMuted;
+  musicMuted = userMuted;
+
+  if (userMuted) {
     lastMusicVolume = music.volume > 0 ? music.volume : lastMusicVolume;
     music.volume = 0;
     musicMuteButton.textContent = "Unmute";
   } else {
+    music.muted = false;
     music.volume = lastMusicVolume || defaultMusicLoudness;
     musicVolumeInput.value = String(Math.round(music.volume * 100));
     musicMuteButton.textContent = "Mute";
-    startMusic();
   }
 
-  musicMuteButton.setAttribute("aria-pressed", String(musicMuted));
+  musicMuteButton.setAttribute("aria-pressed", String(userMuted));
 });
 
 musicVolumeInput.addEventListener("input", () => {
   const volume = Number(musicVolumeInput.value) / 100;
+  userMuted = false;
   musicMuted = false;
+  gestureUnlocked = true;
+  music.muted = false;
   musicMuteButton.setAttribute("aria-pressed", "false");
   musicMuteButton.textContent = "Mute";
   lastMusicVolume = volume;
   music.volume = volume;
   startMusic();
 });
-
-function unlockMusicAfterGesture() {
-  if (music.paused && !musicMuted) startMusic();
-}
-
-document.addEventListener("pointerdown", unlockMusicAfterGesture, { once: true });
-document.addEventListener("keydown", unlockMusicAfterGesture, { once: true });

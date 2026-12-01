@@ -18,7 +18,7 @@
   <main class="postcard" aria-label="Birthday postcard">
     <canvas id="scene" aria-hidden="true"></canvas>
     <div id="clouds" aria-hidden="true"></div>
-    <h1 id="birthday-title" class="birthday-title"></h1>
+    <h1 id="birthday-title" class="birthday-title" hidden></h1>
     <canvas id="pony-layer" aria-hidden="true"></canvas>
     <div class="audio-controls" role="group" aria-label="Birthday music controls">
       <button id="music-mute" class="audio-button" type="button" aria-pressed="false">Mute</button>
@@ -26,6 +26,9 @@
         <span>Loudness</span>
         <input id="music-volume" type="range" min="0" max="100" value="50" aria-label="Music loudness">
       </label>
+    </div>
+    <div class="postcard-launch" role="dialog" aria-label="Start birthday postcard">
+      <button id="launch-postcard" class="launch-button" type="button">PUSH ME</button>
     </div>
   </main>
 </body>

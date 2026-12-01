@@ -257,3 +257,14 @@ Changed:
 Verification:
 - HTML, CSS, and JavaScript diagnostics passed with no errors.
 - The existing MP3 asset and all control elements are present in the workspace.
+
+### 2026-12-01 — Strict-browser music autoplay improved
+
+Changed:
+- Added muted media preroll so the browser may begin loading and playing the loop before the first gesture.
+- Unmute and start playback on the first pointer, touch, or keyboard gesture.
+- Kept the dedicated start button removed.
+
+Verification:
+- JavaScript diagnostics passed with no errors.
+- The mute and loudness controls remained visible at `25` loudness and no overflow was introduced.
