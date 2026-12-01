@@ -1,0 +1,223 @@
+:root {
+  --dark-outline: #2b2b3b;
+  --white: #ffffff;
+  --light-lavender: #d9b8ff;
+  --lavender-shade: #a878e0;
+  --hot-pink: #ff6fb5;
+  --light-pink: #ffb3da;
+  --yellow: #ffe14d;
+  --light-blue: #bfe6ff;
+  --blue: #4fa3e0;
+  --light-grey: #e6e9f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+.postcard,
+#clouds {
+  width: 100%;
+  height: 100%;
+}
+
+html,
+body {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  color: var(--dark-outline);
+  background: var(--light-blue);
+  font-family: "Press Start 2P", monospace;
+}
+
+.postcard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+#scene {
+  position: absolute;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 1;
+  display: block;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#pony-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  display: block;
+  pointer-events: none;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.birthday-title {
+  position: absolute;
+  z-index: 3;
+  top: clamp(12px, 4vh, 36px);
+  left: 50%;
+  width: min(92vw, 980px);
+  margin: 0;
+  transform: translateX(-50%);
+  padding: clamp(8px, 1.5vh, 14px) 12px;
+  border: 2px solid var(--dark-outline);
+  background: rgb(255 255 255 / 82%);
+  color: var(--dark-outline);
+  font-size: clamp(10px, 2.2vw, 22px);
+  line-height: 1.55;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: 4px 4px 0 var(--lavender-shade);
+}
+
+.cloud {
+  --cloud-font-size: clamp(8px, 2.8vw, 10px);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: min(70vw, 280px);
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 12px 16px;
+  overflow-wrap: anywhere;
+  border: 2px solid var(--dark-outline);
+  border-radius: 0;
+  background: var(--white);
+  color: var(--dark-outline);
+  font-family: "Press Start 2P", monospace;
+  font-size: var(--cloud-font-size);
+  line-height: 1.5;
+  text-align: center;
+  clip-path: polygon(12% 0, 88% 0, 88% 8%, 100% 8%, 100% 76%, 88% 76%, 88% 100%, 12% 100%, 12% 92%, 0 92%, 0 24%, 12% 24%);
+  box-shadow: 4px 4px 0 var(--lavender-shade);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.audio-controls {
+  position: absolute;
+  right: clamp(8px, 2vw, 16px);
+  bottom: clamp(8px, 2vh, 16px);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: calc(100vw - 16px);
+  padding: 8px;
+  border: 2px solid var(--dark-outline);
+  background: rgb(255 255 255 / 88%);
+  box-shadow: 4px 4px 0 var(--lavender-shade);
+  font-family: "Press Start 2P", monospace;
+}
+
+.audio-button {
+  min-width: 52px;
+  min-height: 32px;
+  border: 2px solid var(--dark-outline);
+  border-radius: 0;
+  background: var(--yellow);
+  color: var(--dark-outline);
+  font-family: inherit;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.audio-button[aria-pressed="true"] {
+  background: var(--hot-pink);
+}
+
+.audio-button:focus-visible,
+#music-volume:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.loudness-control {
+  display: grid;
+  grid-template-columns: auto 72px;
+  align-items: center;
+  gap: 6px;
+  font-size: 8px;
+}
+
+.loudness-control input {
+  width: 72px;
+  height: 20px;
+  accent-color: var(--lavender-shade);
+  cursor: pointer;
+}
+
+@media (orientation: portrait) {
+  #scene {
+    height: 100dvh;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-title {
+    box-shadow: 3px 3px 0 var(--lavender-shade);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .birthday-title {
+    top: 8px;
+    width: min(88vw, 760px);
+    padding: 6px 8px;
+    font-size: clamp(8px, 1.8vw, 16px);
+  }
+}
+
+@media (max-width: 380px) {
+  .birthday-title {
+    top: 10px;
+    padding: 7px 8px;
+  }
+}
+
+@media (max-width: 380px),
+(orientation: landscape) and (max-height: 500px) {
+  .audio-controls {
+    right: 6px;
+    bottom: 6px;
+    gap: 5px;
+    padding: 6px;
+  }
+
+  .loudness-control {
+    grid-template-columns: 58px;
+  }
+
+  .loudness-control span {
+    display: none;
+  }
+
+  .loudness-control input {
+    width: 58px;
+  }
+}

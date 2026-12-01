@@ -1,0 +1,30 @@
+# Copilot Instructions
+
+- Build a lightweight, responsive single-page web app using plain HTML, CSS, and JavaScript.
+- Do not add frameworks, package managers, or build tools unless explicitly requested.
+- Keep the app accessible: use semantic HTML, visible keyboard focus, labels, and ARIA only where needed.
+- Keep JavaScript framework-free and use DOM APIs directly.
+- Store presentation styles in `css/styles.css` and behavior in `js/app.js`.
+- Preserve existing project structure and place media in `assets/`.
+- Test changes at narrow and wide viewport sizes and avoid horizontal overflow.
+- Follow the requirements in `docs/requirements.md` before expanding the project.
+- Keep all runtime assets relative to the repository root so the site works from a GitHub Pages project subpath.
+- Do not use absolute `/` URLs for application assets or navigation.
+- Treat the repository root as the deployable static site; do not introduce a build output directory unless explicitly requested.
+- Preserve `.nojekyll` and `.github/workflows/deploy-pages.yml` so GitHub Pages deployments remain valid.
+- Implement and maintain the birthday postcard according to `IMPLEMENTATION_PLAN.md` and stop at each step's “Done when” check.
+- Treat `IMPLEMENTATION_PLAN.md` as the implementation authority for the postcard; follow `docs/requirements.md` for general project constraints.
+- For character and background sprite artwork, follow the companion rules in `SPRITE_PROMPTS.md` if that file is present in the workspace.
+- Keep all sprite artwork as text-grid arrays; do not generate or add image files.
+- Put generated constants into `js/app.js`, below `CONFIG` and `PALETTE`, using the names and palette from `SPRITE_PROMPTS.md` unless `IMPLEMENTATION_PLAN.md` says otherwise.
+- The pony tail spawn anchor is row 8, column 0 of the 24×16 sprite grid. Preserve identical frame dimensions and only move wing pixels between the pony frames.
+- Use the sprite-compatible website palette: dark outline `#2b2b3b`, white `#ffffff`, light lavender `#d9b8ff`, lavender shade `#a878e0`, hot pink `#ff6fb5`, light pink `#ffb3da`, yellow `#ffe14d`, light blue `#bfe6ff`, blue `#4fa3e0`, and light grey `#e6e9f2`.
+- Prefer these exact palette values for CSS variables and UI accents; do not introduce unrelated gradient or modern color schemes.
+- Keep background bands, title, buttons, borders, and wish-cloud elements visually aligned with the limited pastel pixel-art palette.
+- Maintain `docs/completed.md` and `docs/todo-and-tech-debt.md` throughout implementation work.
+- Before starting a plan step, verify it is not already recorded in `docs/completed.md`; if it is incomplete, add or update the active item in `docs/todo-and-tech-debt.md`.
+- After completing a step and passing its “Done when” check, append a dated summary with changed files and verification results to `docs/completed.md`.
+- Record new deferred work, compromises, warnings, and follow-up risks in `docs/todo-and-tech-debt.md` under Technical debt.
+- Add newly discovered user-facing or implementation tasks to TODO; remove or move entries only when verified complete or resolved.
+- Keep completed items as concise historical records and do not rewrite prior completed entries unless correcting an error.
+- Do not mark an implementation step or acceptance item complete based only on code edits; require diagnostics and, where applicable, viewport/runtime verification.
