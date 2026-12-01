@@ -143,7 +143,7 @@ Unless requested later, do not add a backend, database, framework, bundler, or p
 
 - Play `assets/sprites/happy_birthday_8bit_drive.mp3` as looped background music.
 - Use medium initial volume.
-- Autoplay only where permitted; otherwise provide a visible, accessible start control.
+- Autoplay only where permitted; if blocked, start playback on the first pointer or keyboard gesture without adding a dedicated start button.
 - Add mute and loudness controls in the bottom-right corner.
 - Use pixel-style icons and controls consistent with the postcard palette.
 - Keep controls keyboard accessible and outside the pony/cloud animation layers.

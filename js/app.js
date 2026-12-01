@@ -411,7 +411,6 @@ const music = new Audio("./assets/sprites/happy_birthday_8bit_drive.mp3");
 music.loop = true;
 music.preload = "auto";
 
-const musicStartButton = document.querySelector("#music-start");
 const musicMuteButton = document.querySelector("#music-mute");
 const musicVolumeInput = document.querySelector("#music-volume");
 const configuredDefaultLoudness = Number(CONFIG.defaultMusicLoudness);
@@ -428,13 +427,10 @@ let lastMusicVolume = defaultMusicLoudness;
 async function startMusic() {
   try {
     await music.play();
-    musicStartButton.hidden = true;
   } catch (_error) {
-    musicStartButton.hidden = false;
+    // Browsers may require a user gesture; no visible fallback control is required.
   }
 }
-
-musicStartButton.addEventListener("click", startMusic);
 
 musicMuteButton.addEventListener("click", () => {
   musicMuted = !musicMuted;
@@ -447,6 +443,7 @@ musicMuteButton.addEventListener("click", () => {
     music.volume = lastMusicVolume || defaultMusicLoudness;
     musicVolumeInput.value = String(Math.round(music.volume * 100));
     musicMuteButton.textContent = "Mute";
+    startMusic();
   }
 
   musicMuteButton.setAttribute("aria-pressed", String(musicMuted));
@@ -459,12 +456,12 @@ musicVolumeInput.addEventListener("input", () => {
   musicMuteButton.textContent = "Mute";
   lastMusicVolume = volume;
   music.volume = volume;
+  startMusic();
 });
 
-document.addEventListener("visibilitychange", () => {
-  if (!document.hidden && music.paused && !musicMuted) {
-    startMusic();
-  }
-});
+function unlockMusicAfterGesture() {
+  if (music.paused && !musicMuted) startMusic();
+}
 
-startMusic();
+document.addEventListener("pointerdown", unlockMusicAfterGesture, { once: true });
+document.addEventListener("keydown", unlockMusicAfterGesture, { once: true });

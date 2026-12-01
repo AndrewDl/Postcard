@@ -1,15 +1,15 @@
 // ===== EDIT ME =====
 const CONFIG = {
-  friendName: "Nod",
+  friendName: "NOD",
   ponySpeedPxPerSec: 40,
   cloudSizePx: 112,
   cloudFontPx: 10,
   wishes: [
-    "Happy Birthday!",
-    "May all your bugs be minor!",
-    "Cake! So much cake...",
-    "Stay awesome :3",
+    "З ДНЕМ НАРОДЖЕННЯ!",
     "LEVEL UP!",
+    "НЕХАЙ ВСІ ТВОЇ БАГИ БУДУТЬ МІНОРНІ!",
+    "ТОРТІВ! ПОБІЛЬШЕ ТОРТІВ...",
+    "ПРОДОВЖУЙ БУТИ АФІГЄННИМ :3",
   ],
   cloudMaxCountMobile: 3,
   cloudMaxCountDesktop: 5,
